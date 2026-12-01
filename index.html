@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIGAE WEB - Gestão de Emergências</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">S</div>
+
+                <div>
+                    <h2>SIGAE WEB</h2>
+                    <span>Gestão de Emergências</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU PRINCIPAL</div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="nav-item" data-page="pacientes">
+                    <span>♙</span> Pacientes
+                </button>
+
+                <button class="nav-item" data-page="medicos">
+                    <span>⚕</span> Médicos
+                </button>
+
+                <button class="nav-item" data-page="fila">
+                    <span>☷</span> Fila de espera
+                </button>
+
+                <button class="nav-item" data-page="atendimentos">
+                    <span>▤</span> Atendimentos
+                </button>
+
+                <button class="nav-item" data-page="historico">
+                    <span>◷</span> Histórico
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status"></div>
+                Sistema acadêmico
+                <span>Versão 1.0</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">
+                        SIGAE WEB / <strong id="page-breadcrumb">Dashboard</strong>
+                    </span>
+
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="topbar-info">
+                    <span class="status-indicator"></span>
+                    Unidade operacional
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section class="page-section active" id="page-dashboard">
+
+                <div class="welcome">
+
+                    <div>
+                        <h2>Painel de controle</h2>
+                        <p>Acompanhe os indicadores e a situação atual da unidade.</p>
+                    </div>
+
+                    <div class="dashboard-actions">
+
+                        <span class="date-label" id="current-date"></span>
+
+                        <button
+                            type="button"
+                            id="btn-limpar-dados"
+                            class="btn-limpar-dados"
+                        >
+                            🗑 Limpar todos os dados
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon blue">♙</div>
+
+                        <div class="stat-description">
+                            Total de pacientes
+                        </div>
+
+                        <div class="stat-value" id="total-pacientes">
+                            0
+                        </div>
+
+                        <div class="stat-footer">
+                            Pacientes cadastrados
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">◷</div>
+
+                        <div class="stat-description">
+                            Em espera
+                        </div>
+
+                        <div class="stat-value" id="total-espera">
+                            0
+                        </div>
+
+                        <div class="stat-footer">
+                            Aguardando atendimento
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">⚕</div>
+
+                        <div class="stat-description">
+                            Médicos disponíveis
+                        </div>
+
+                        <div class="stat-value" id="total-medicos-disponiveis">
+                            0
+                        </div>
+
+                        <div class="stat-footer">
+                            Prontos para atendimento
+                        </div>
+
+                    </article>
+
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">⚕</div>
+
+                        <div class="stat-description">
+                            Médicos ocupados
+                        </div>
+
+                        <div class="stat-value" id="total-medicos-ocupados">
+                            0
+                        </div>
+
+                        <div class="stat-footer">
+                            Em atendimento
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">▤</div>
+
+                        <div class="stat-description">
+                            Em atendimento
+                        </div>
+
+                        <div class="stat-value" id="total-atendimentos">
+                            0
+                        </div>
+
+                        <div class="stat-footer">
+                            Atendimentos em andamento
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Situação dos pacientes</h3>
+                                <p>Distribuição por status</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="status-list">
+
+                            <div class="status-row">
+                                <span class="status-dot orange-dot"></span>
+                                Aguardando
+                                <strong id="status-aguardando">0</strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="status-dot blue-dot"></span>
+                                Em atendimento
+                                <strong id="status-em-atendimento">0</strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="status-dot green-dot"></span>
+                                Concluídos
+                                <strong id="status-concluidos">0</strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="status-dot red-dot"></span>
+                                Cancelados
+                                <strong id="status-cancelados">0</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Resumo da unidade</h3>
+                                <p>Indicadores operacionais</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="summary-item">
+                            <span>Total de médicos</span>
+                            <strong id="resumo-medicos">0</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Atendimentos registrados</span>
+                            <strong id="resumo-atendimentos">0</strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Atendimentos concluídos</span>
+                            <strong id="resumo-concluidos">0</strong>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="dashboard-note">
+
+                    <strong>Informação:</strong>
+
+                    Os indicadores são atualizados com base nos registros do sistema.
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 MÓDULO DE PACIENTES
+            ====================================== -->
+
+            <section class="page-section" id="page-pacientes">
+
+                <div class="welcome">
+
+                    <div>
+                        <h2>Gerenciamento de pacientes</h2>
+                        <p>Cadastre, consulte e gerencie a classificação de risco.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="patient-layout">
+
+
+                    <!-- CADASTRO DE PACIENTES -->
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Novo paciente</h3>
+
+                            <p>
+                                Preencha os dados para realizar o cadastro.
+                            </p>
+
+                        </div>
+
+
+                        <form id="form-paciente">
+
+                            <label for="paciente-nome">
+                                Nome completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="paciente-nome"
+                                placeholder="Digite o nome do paciente"
+                                maxlength="100"
+                                required
+                            >
+
+
+                            <label for="paciente-risco">
+                                Classificação de risco
+                            </label>
+
+                            <select id="paciente-risco" required>
+
+                                <option value="">
+                                    Selecione a classificação
+                                </option>
+
+                                <option value="1">
+                                    1 - Emergência
+                                </option>
+
+                                <option value="2">
+                                    2 - Muito urgente
+                                </option>
+
+                                <option value="3">
+                                    3 - Urgente
+                                </option>
+
+                                <option value="4">
+                                    4 - Pouco urgente
+                                </option>
+
+                                <option value="5">
+                                    5 - Não urgente
+                                </option>
+
+                            </select>
+
+
+                            <button type="submit" class="btn-primary">
+                                + Cadastrar paciente
+                            </button>
+
+                            <p id="mensagem-paciente" class="form-message"></p>
+
+                        </form>
+
+                    </article>
+
+
+
+                    <!-- CONSULTA DE PACIENTES -->
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Consultar paciente</h3>
+
+                            <p>
+                                Localize um paciente pelo identificador.
+                            </p>
+
+                        </div>
+
+
+                        <form id="form-consulta-paciente">
+
+                            <label for="consulta-paciente-id">
+                                Identificador
+                            </label>
+
+                            <input
+                                type="text"
+                                id="consulta-paciente-id"
+                                placeholder="Exemplo: P001"
+                                required
+                            >
+
+
+                            <button type="submit" class="btn-secondary">
+                                Consultar
+                            </button>
+
+                        </form>
+
+
+                        <div id="resultado-consulta-paciente"></div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- LISTAGEM DE PACIENTES -->
+
+                <article class="panel patient-list-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Pacientes cadastrados</h3>
+
+                            <p>
+                                Relação de pacientes registrados na unidade.
+                            </p>
+                        </div>
+
+                        <strong id="contador-pacientes">
+                            0 pacientes
+                        </strong>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Paciente</th>
+                                    <th>Chegada</th>
+                                    <th>Risco</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="lista-pacientes">
+
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        Nenhum paciente cadastrado.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 MÓDULO DE MÉDICOS
+            ====================================== -->
+
+            <section class="page-section" id="page-medicos">
+
+                <div class="welcome">
+
+                    <div>
+                        <h2>Gerenciamento de médicos</h2>
+
+                        <p>
+                            Cadastre, consulte e gerencie a disponibilidade dos médicos.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="patient-layout">
+
+
+                    <!-- CADASTRO DE MÉDICOS -->
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Novo médico</h3>
+
+                            <p>
+                                Preencha os dados para cadastrar um médico.
+                            </p>
+
+                        </div>
+
+
+                        <form id="form-medico">
+
+                            <label for="medico-nome">
+                                Nome completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="medico-nome"
+                                placeholder="Digite o nome do médico"
+                                maxlength="100"
+                                required
+                            >
+
+
+                            <label for="medico-registro">
+                                Registro profissional fictício
+                            </label>
+
+                            <input
+                                type="text"
+                                id="medico-registro"
+                                placeholder="Ex.: CRM-FIC-001"
+                                maxlength="30"
+                                required
+                            >
+
+
+                            <button type="submit" class="btn-primary">
+                                + Cadastrar médico
+                            </button>
+
+
+                            <p id="mensagem-medico" class="form-message"></p>
+
+                        </form>
+
+                    </article>
+
+
+
+                    <!-- CONSULTA DE MÉDICOS -->
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Consultar médico</h3>
+
+                            <p>
+                                Localize um médico pelo identificador.
+                            </p>
+
+                        </div>
+
+
+                        <form id="form-consulta-medico">
+
+                            <label for="consulta-medico-id">
+                                Identificador do médico
+                            </label>
+
+                            <input
+                                type="text"
+                                id="consulta-medico-id"
+                                placeholder="Exemplo: M001"
+                                required
+                            >
+
+
+                            <button type="submit" class="btn-secondary">
+                                Consultar
+                            </button>
+
+                        </form>
+
+
+                        <div id="resultado-consulta-medico"></div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- LISTAGEM DE MÉDICOS -->
+
+                <article class="panel patient-list-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Médicos cadastrados</h3>
+
+                            <p>
+                                Relação de profissionais registrados na unidade.
+                            </p>
+                        </div>
+
+                        <strong id="contador-medicos">
+                            0 médicos
+                        </strong>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Registro</th>
+                                    <th>Status</th>
+                                    <th>Consultas concluídas</th>
+                                    <th>Ação</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="lista-medicos">
+
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        Nenhum médico cadastrado.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- ==========================================
+                FILA DE ESPERA
+            ========================================== -->
+
+            <section id="page-fila" class="page-section">
+
+                <div class="patient-layout">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Fila de espera</h2>
+                                <p>Pacientes organizados por prioridade de atendimento.</p>
+                            </div>
+
+                            <span id="contador-fila">0 pacientes</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button
+                                type="button"
+                                id="btn-chamar-proximo"
+                                class="btn-primary"
+                            >
+                                Chamar próximo paciente
+                            </button>
+                        </div>
+
+                        <div id="mensagem-fila" class="form-message"></div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Posição</th>
+                                        <th>ID</th>
+                                        <th>Paciente</th>
+                                        <th>Chegada</th>
+                                        <th>Classificação de risco</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-fila">
+                                    <!-- Pacientes inseridos pelo JavaScript -->
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+ 
+            <!-- ==========================================
+                MÓDULO DE ATENDIMENTOS
+            ========================================== -->
+
+            <section id="page-atendimentos" class="page-section">
+
+                <div class="patient-layout">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Gerenciamento de atendimentos</h2>
+                                <p>Acompanhe e gerencie os atendimentos dos pacientes.</p>
+                            </div>
+
+                            <span id="contador-atendimentos">
+                                0 atendimentos
+                            </span>
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                id="btn-desfazer-atendimento"
+                                class="btn-secondary"
+                            >
+                                Desfazer última operação
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="mensagem-atendimentos"
+                            class="form-message"
+                        ></div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Paciente</th>
+                                        <th>Médico</th>
+                                        <th>Início</th>
+                                        <th>Fim</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-atendimentos">
+                                    <!-- Dados inseridos pelo JavaScript -->
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+
+
+            <!-- ==========================================
+                MÓDULO DE HISTÓRICO
+            ========================================== -->
+
+            <section id="page-historico" class="page-section">
+
+                <div class="patient-layout">
+
+                    <!-- CONSULTA POR ID -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Consultar atendimento</h2>
+                                <p>Pesquise um atendimento pelo identificador.</p>
+                            </div>
+                        </div>
+
+                        <form id="form-consulta-historico">
+
+                            <div class="form-group">
+                                <label for="historico-atendimento-id">
+                                    ID do atendimento
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="historico-atendimento-id"
+                                    placeholder="Ex.: A001"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="btn-primary">
+                                Consultar
+                            </button>
+
+                        </form>
+
+                        <div
+                            id="resultado-historico"
+                            class="form-message"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- PACIENTES EM ORDEM CRONOLÓGICA -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Histórico de pacientes</h2>
+                                <p>Pacientes organizados pela ordem de chegada.</p>
+                            </div>
+
+                            <span id="contador-historico-pacientes">
+                                0 pacientes
+                            </span>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Paciente</th>
+                                        <th>Chegada</th>
+                                        <th>Risco</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-historico-pacientes">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ATENDIMENTOS CONCLUÍDOS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Atendimentos concluídos</h2>
+                                <p>Registros de atendimentos finalizados.</p>
+                            </div>
+
+                            <span id="contador-historico-concluidos">
+                                0 atendimentos
+                            </span>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Paciente</th>
+                                        <th>Médico</th>
+                                        <th>Início</th>
+                                        <th>Fim</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-historico-concluidos">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONSULTAS POR MÉDICO -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Consultas por médico</h2>
+                                <p>Quantidade de consultas concluídas por profissional.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Médico</th>
+                                        <th>Consultas concluídas</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-consultas-medicos">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+
+    <!-- =====================================
+         ESTRUTURAS DE DADOS
+    ====================================== -->
+
+    <script src="js/estruturas/tabelaHash.js"></script>
+    <script src="js/estruturas/arvoreAVL.js"></script>
+    <script src="js/estruturas/heapBinario.js"></script>
+    <script src="js/estruturas/heapMedicos.js"></script>
+
+
+    <!-- MODELOS -->
+
+    <script src="js/modelos/Paciente.js"></script>
+    <script src="js/modelos/Medico.js"></script>
+    <script src="js/modelos/Atendimento.js"></script>
+
+
+    <!-- SERVIÇOS -->
+
+    <script src="js/servicos/pacienteService.js"></script>
+    <script src="js/servicos/medicoService.js"></script>
+    <script src="js/servicos/filaService.js"></script>
+    <script src="js/servicos/atendimentoService.js"></script>
+    <script src="js/servicos/historicoService.js"></script>
+    <script src="js/servicos/armazenamentoService.js"></script>
+
+
+
+    <!-- =====================================
+        JANELA DE CONFIRMAÇÃO PERSONALIZADA
+    ====================================== -->
+
+                <div
+                    id="modal-confirmacao"
+                    class="modal-overlay"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="modal-titulo"
+                    aria-describedby="modal-mensagem"
+                    hidden
+                >
+                    <div class="modal-confirmacao">
+
+                        <div class="modal-icone" id="modal-icone">
+                            !
+                        </div>
+
+                        <h2 id="modal-titulo">
+                            Confirmar ação
+                        </h2>
+
+                        <p id="modal-mensagem">
+                            Deseja realmente realizar esta ação?
+                        </p>
+
+                        <div class="modal-acoes">
+
+                            <button
+                                type="button"
+                                id="modal-btn-voltar"
+                                class="modal-btn modal-btn-voltar"
+                            >
+                                Voltar
+                            </button>
+
+                            <button
+                                type="button"
+                                id="modal-btn-confirmar"
+                                class="modal-btn modal-btn-confirmar"
+                            >
+                                Confirmar
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+    <!-- INICIALIZAÇÃO -->
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
+

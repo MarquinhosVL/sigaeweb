@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGAE WEB - Testes Automatizados</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        h1 { color: #176B87; }
+        .aviso {
+            padding: 16px;
+            border: 1px solid #d8e3ea;
+            border-radius: 8px;
+            background: #f4f7fa;
+        }
+        code { background: #eef2f6; padding: 2px 5px; border-radius: 4px; }
+        a { color: #176B87; }
+    </style>
+</head>
+<body>
+    <h1>SIGAE WEB — Testes Automatizados</h1>
+    <div class="aviso">
+        <p>A suíte de testes está sendo executada. Abra o console do navegador com <code>F12</code> e selecione a aba <strong>Console</strong> para visualizar os resultados.</p>
+        <p>Procure por mensagens <strong>APROVADO</strong> e pela mensagem final de conclusão.</p>
+        <p>Se ocorrer uma falha, será exibida uma mensagem <strong>FALHOU</strong> acompanhada do erro.</p>
+    </div>
+    <p><a href="index.html">Voltar para o SIGAE WEB</a></p>
+
+    <script src="js/estruturas/tabelaHash.js"></script>
+    <script src="js/estruturas/arvoreAVL.js"></script>
+    <script src="js/estruturas/heapBinario.js"></script>
+    <script src="js/estruturas/heapMedicos.js"></script>
+
+    <script src="js/modelos/Paciente.js"></script>
+    <script src="js/modelos/Medico.js"></script>
+    <script src="js/modelos/Atendimento.js"></script>
+
+    <script src="js/servicos/pacienteService.js"></script>
+    <script src="js/servicos/medicoService.js"></script>
+    <script src="js/servicos/filaService.js"></script>
+    <script src="js/servicos/atendimentoService.js"></script>
+    <script src="js/servicos/historicoService.js"></script>
+    <script src="js/servicos/armazenamentoService.js"></script>
+
+    <script src="js/testes.js"></script>
+</body>
+</html>

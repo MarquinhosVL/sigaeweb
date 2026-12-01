@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGAE WEB - Laboratório de Estruturas</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
+</head>
+
+<body>
+
+<div class="laboratorio-container">
+
+    <header class="laboratorio-header">
+        <div>
+            <span class="laboratorio-subtitulo">SIGAE WEB</span>
+            <h1>Laboratório de Estruturas de Dados</h1>
+            <p>
+                Visualize e experimente o funcionamento das estruturas
+                utilizadas no sistema.
+            </p>
+        </div>
+
+        <a href="index.html" class="btn-voltar-sistema">
+            ← Voltar ao SIGAE
+        </a>
+    </header>
+
+    <section class="laboratorio-modos">
+        <h2>Modo de visualização</h2>
+
+        <div class="modo-seletor">
+            <button
+                type="button"
+                id="modo-sigae"
+                class="modo-btn active"
+                data-modo="sigae">
+                Dados do SIGAE
+            </button>
+
+            <button
+                type="button"
+                id="modo-laboratorio"
+                class="modo-btn"
+                data-modo="laboratorio">
+                Laboratório independente
+            </button>
+        </div>
+
+        <p id="descricao-modo">
+            Visualizando as estruturas utilizadas pelo SIGAE WEB
+            com os dados salvos no navegador.
+        </p>
+
+        <div id="aviso-modo" class="aviso-modo">
+            Modo SIGAE: visualização dos dados reais em somente leitura.
+        </div>
+    </section>
+
+    <section
+        id="controles-laboratorio"
+        class="controles-laboratorio"
+        style="display: none;">
+
+        <div class="controles-cabecalho">
+            <h2>Laboratório de experimentação</h2>
+            <p>
+                Cadastre e remova registros fictícios para observar
+                como as estruturas de dados se reorganizam.
+            </p>
+        </div>
+
+        <div class="laboratorio-acoes">
+            <button
+                type="button"
+                id="btn-limpar-ficticios"
+                class="btn-limpar-ficticios">
+                🗑 Limpar todos os dados fictícios
+            </button>
+        </div>
+
+        <div class="controles-grade">
+
+            <div class="controle-card">
+                <h3>Cadastrar paciente</h3>
+
+                <label for="novo-paciente-id">Identificador</label>
+                <input
+                    type="text"
+                    id="novo-paciente-id"
+                    placeholder="Ex.: P006">
+
+                <label for="novo-paciente-nome">Nome</label>
+                <input
+                    type="text"
+                    id="novo-paciente-nome"
+                    placeholder="Nome do paciente">
+
+                <label for="novo-paciente-risco">
+                    Classificação de risco
+                </label>
+
+                <select id="novo-paciente-risco">
+                    <option value="1">1 - Emergência</option>
+                    <option value="2">2 - Muito urgente</option>
+                    <option value="3" selected>3 - Urgente</option>
+                    <option value="4">4 - Pouco urgente</option>
+                    <option value="5">5 - Não urgente</option>
+                </select>
+
+                <button type="button" id="btn-cadastrar-paciente">
+                    Cadastrar paciente
+                </button>
+            </div>
+
+            <div class="controle-card">
+                <h3>Remover paciente</h3>
+
+                <label for="remover-paciente-id">Identificador</label>
+                <input
+                    type="text"
+                    id="remover-paciente-id"
+                    placeholder="Ex.: P001">
+
+                <button type="button" id="btn-remover-paciente">
+                    Remover paciente
+                </button>
+            </div>
+
+            <div class="controle-card">
+                <h3>Cadastrar médico</h3>
+
+                <label for="novo-medico-id">Identificador</label>
+                <input
+                    type="text"
+                    id="novo-medico-id"
+                    placeholder="Ex.: M005">
+
+                <label for="novo-medico-nome">Nome</label>
+                <input
+                    type="text"
+                    id="novo-medico-nome"
+                    placeholder="Nome do médico">
+
+                <label for="novo-medico-registro">
+                    Registro profissional
+                </label>
+
+                <input
+                    type="text"
+                    id="novo-medico-registro"
+                    placeholder="Ex.: CRM005">
+
+                <button type="button" id="btn-cadastrar-medico">
+                    Cadastrar médico
+                </button>
+            </div>
+
+            <div class="controle-card">
+                <h3>Remover médico</h3>
+
+                <label for="remover-medico-id">Identificador</label>
+                <input
+                    type="text"
+                    id="remover-medico-id"
+                    placeholder="Ex.: M001">
+
+                <button type="button" id="btn-remover-medico">
+                    Remover médico
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <nav class="estruturas-navegacao">
+        <button
+            type="button"
+            class="estrutura-btn active"
+            data-estrutura="avl">
+            Árvore AVL
+        </button>
+
+        <button
+            type="button"
+            class="estrutura-btn"
+            data-estrutura="hash">
+            Tabela Hash
+        </button>
+
+        <button
+            type="button"
+            class="estrutura-btn"
+            data-estrutura="heap-pacientes">
+            Heap de Pacientes
+        </button>
+
+        <button
+            type="button"
+            class="estrutura-btn"
+            data-estrutura="heap-medicos">
+            Heap de Médicos
+        </button>
+    </nav>
+
+    <main class="laboratorio-conteudo">
+
+        <!-- ÁRVORE AVL -->
+        <section
+            id="estrutura-avl"
+            class="estrutura-painel active">
+
+            <div class="estrutura-cabecalho">
+                <div>
+                    <h2>Árvore AVL</h2>
+                    <p>Árvore binária de busca autobalanceada.</p>
+                </div>
+
+                <span class="estrutura-complexidade">
+                    Busca: O(log n)
+                </span>
+            </div>
+
+            <div
+                class="visualizacao-estrutura"
+                id="visualizacao-avl">
+                <p class="estado-vazio">
+                    A visualização da árvore aparecerá aqui.
+                </p>
+            </div>
+
+            <div
+                class="estrutura-informacoes"
+                id="informacoes-avl">
+                Aguardando carregamento dos dados.
+            </div>
+
+            <div class="historico-hash">
+                <div class="historico-hash-cabecalho">
+                    <div>
+                        <h3>Histórico de operações da AVL</h3>
+                        <p>
+                            Acompanhe inserções, remoções, caminhos
+                            percorridos e rotações da árvore.
+                        </p>
+                    </div>
+
+                    <div class="historico-hash-acoes">
+                        <span id="contador-historico-avl">
+                            0 operações
+                        </span>
+
+                        <button
+                            type="button"
+                            id="btn-limpar-historico-avl"
+                            class="btn-limpar-historico-avl">
+                            Limpar histórico
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    id="lista-historico-avl"
+                    class="lista-historico-hash">
+                    <div class="historico-hash-vazio">
+                        <p>Nenhuma operação registrada.</p>
+                        <span>
+                            Cadastre ou remova pacientes para acompanhar
+                            o funcionamento da árvore AVL.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABELA HASH -->
+        <section
+            id="estrutura-hash"
+            class="estrutura-painel">
+
+            <div class="estrutura-cabecalho">
+                <div>
+                    <h2>Tabela Hash</h2>
+                    <p>
+                        Armazenamento e busca por meio de uma função hash.
+                    </p>
+                </div>
+
+                <span class="estrutura-complexidade">
+                    Busca média: O(1)
+                </span>
+            </div>
+
+            <div
+                class="visualizacao-estrutura"
+                id="visualizacao-hash">
+                <p class="estado-vazio">
+                    A visualização da tabela aparecerá aqui.
+                </p>
+            </div>
+
+            <div
+                class="estrutura-informacoes"
+                id="informacoes-hash">
+                Aguardando carregamento dos dados.
+            </div>
+
+            <div class="historico-hash">
+                <div class="historico-hash-cabecalho">
+                    <div>
+                        <h3>Histórico de operações</h3>
+                        <p>
+                            Acompanhe como a Tabela Hash processa cada operação.
+                        </p>
+                    </div>
+
+                    <div class="historico-hash-acoes">
+                        <span id="contador-historico-hash">
+                            0 / 30 operações
+                        </span>
+
+                        <button
+                            type="button"
+                            id="btn-limpar-historico-hash">
+                            Limpar histórico
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    id="lista-historico-hash"
+                    class="lista-historico-hash">
+                    <div class="historico-hash-vazio">
+                        <p>Nenhuma operação registrada.</p>
+                        <span>
+                            Insira, busque, atualize ou remova registros
+                            para acompanhar o funcionamento da tabela.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HEAP DE PACIENTES -->
+        <section
+            id="estrutura-heap-pacientes"
+            class="estrutura-painel">
+
+            <div class="estrutura-cabecalho">
+                <div>
+                    <h2>Heap de Pacientes</h2>
+                    <p>
+                        Fila de prioridade organizada pela classificação de risco.
+                    </p>
+                </div>
+
+                <span class="estrutura-complexidade">
+                    Inserção: O(log n)
+                </span>
+            </div>
+
+            <div
+                class="visualizacao-estrutura"
+                id="visualizacao-heap-pacientes">
+                <p class="estado-vazio">
+                    A visualização da heap aparecerá aqui.
+                </p>
+            </div>
+
+            <div
+                class="estrutura-informacoes"
+                id="informacoes-heap-pacientes">
+                Aguardando carregamento dos dados.
+            </div>
+
+            <div class="historico-hash">
+                <div class="historico-hash-cabecalho">
+                    <div>
+                        <h3>Histórico de operações do Heap</h3>
+                        <p>
+                            Acompanhe inserções, remoções, consultas,
+                            comparações, trocas e movimentos realizados
+                            pela fila de prioridade.
+                        </p>
+                    </div>
+
+                    <div class="historico-hash-acoes">
+                        <span id="contador-historico-heap-pacientes">
+                            0 operações
+                        </span>
+
+                        <button
+                            type="button"
+                            id="btn-limpar-historico-heap-pacientes"
+                            class="btn-limpar-historico-avl">
+                            Limpar histórico
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    id="lista-historico-heap-pacientes"
+                    class="lista-historico-hash">
+                    <div class="historico-hash-vazio">
+                        <p>Nenhuma operação registrada.</p>
+                        <span>
+                            Cadastre ou remova pacientes para acompanhar
+                            o funcionamento do Heap de Pacientes.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HEAP DE MÉDICOS -->
+        <section
+            id="estrutura-heap-medicos"
+            class="estrutura-painel">
+
+            <div class="estrutura-cabecalho">
+                <div>
+                    <h2>Heap de Médicos</h2>
+                    <p>
+                        Organização dos médicos disponíveis para atendimento.
+                    </p>
+                </div>
+
+                <span class="estrutura-complexidade">
+                    Inserção: O(log n)
+                </span>
+            </div>
+
+            <div
+                class="visualizacao-estrutura"
+                id="visualizacao-heap-medicos">
+                <p class="estado-vazio">
+                    A visualização da heap aparecerá aqui.
+                </p>
+            </div>
+
+            <div
+                class="estrutura-informacoes"
+                id="informacoes-heap-medicos">
+                Aguardando carregamento dos dados.
+            </div>
+
+            <!-- NOVO: HISTÓRICO DO HEAP DE MÉDICOS -->
+            <div class="historico-hash">
+
+                <div class="historico-hash-cabecalho">
+                    <div>
+                        <h3>Histórico de operações do Heap de Médicos</h3>
+                        <p>
+                            Acompanhe inserções, remoções, atualizações,
+                            comparações, trocas e movimentos realizados
+                            na organização dos médicos.
+                        </p>
+                    </div>
+
+                    <div class="historico-hash-acoes">
+                        <span id="contador-historico-heap-medicos">
+                            0 operações
+                        </span>
+
+                        <button
+                            type="button"
+                            id="btn-limpar-historico-heap-medicos"
+                            class="btn-limpar-historico-avl">
+                            Limpar histórico
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    id="lista-historico-heap-medicos"
+                    class="lista-historico-hash">
+
+                    <div class="historico-hash-vazio">
+                        <p>Nenhuma operação registrada.</p>
+                        <span>
+                            Cadastre ou remova médicos para acompanhar
+                            o funcionamento do Heap de Médicos.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSCA -->
+        <section class="busca-laboratorio">
+
+            <div class="estrutura-cabecalho">
+                <div>
+                    <h2>Busca de registros</h2>
+                    <p>
+                        Pesquise pacientes e médicos na Tabela Hash.
+                    </p>
+                </div>
+            </div>
+
+            <div class="busca-controles">
+                <select id="tipo-busca">
+                    <option value="paciente">Paciente</option>
+                    <option value="medico">Médico</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="valor-busca"
+                    placeholder="Digite o ID do registro">
+
+                <button
+                    type="button"
+                    id="btn-executar-busca">
+                    Pesquisar
+                </button>
+            </div>
+
+            <div
+                id="resultado-busca"
+                class="resultado-busca">
+                <p>
+                    Os resultados da pesquisa aparecerão aqui.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="laboratorio-footer">
+        <p>
+            SIGAE WEB — Demonstração acadêmica de Estruturas de Dados
+        </p>
+    </footer>
+
+    <dialog
+        id="modal-confirmar-limpeza"
+        class="modal-confirmacao-lab">
+
+        <div class="modal-limpeza-conteudo">
+            <div class="modal-limpeza-icone">!</div>
+
+            <h2>Limpar dados fictícios?</h2>
+
+            <p>
+                Todos os pacientes e médicos do laboratório independente
+                serão apagados. Essa ação não afetará os dados reais do SIGAE.
+            </p>
+
+            <form method="dialog">
+                <button
+                    type="submit"
+                    value="cancelar"
+                    class="btn-modal-cancelar">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    value="confirmar"
+                    class="btn-modal-confirmar">
+                    Apagar dados
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+</div>
+
+<!-- ESTRUTURAS DE DADOS -->
+<script src="js/estruturas/tabelaHash.js"></script>
+<script src="js/estruturas/arvoreAVL.js"></script>
+<script src="js/estruturas/heapBinario.js"></script>
+<script src="js/estruturas/heapMedicos.js"></script>
+
+<!-- MODELOS -->
+<script src="js/modelos/Paciente.js"></script>
+<script src="js/modelos/Medico.js"></script>
+<script src="js/modelos/Atendimento.js"></script>
+
+<!-- SERVIÇOS -->
+<script src="js/servicos/pacienteService.js"></script>
+<script src="js/servicos/medicoService.js"></script>
+<script src="js/servicos/filaService.js"></script>
+<script src="js/servicos/atendimentoService.js"></script>
+<script src="js/servicos/historicoService.js"></script>
+<script src="js/servicos/armazenamentoService.js"></script>
+
+<!-- CONTROLE DO LABORATÓRIO -->
+<script src="js/laboratorio.js"></script>
+
+</body>
+</html>
