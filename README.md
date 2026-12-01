@@ -32,7 +32,7 @@ O projeto utiliza quatro estruturas principais:
 
 | Estrutura | Aplicação no sistema |
 |---|---|
-| Tabela Hash | Armazenamento e busca de pacientes, médicos e atendimentos por identificador. |
+| Tabela Hash | Armazenamento e busca de pacientes, médicos e atendimentos por identificador. Tratamento de colisões por encadeamento separado |
 | Árvore AVL | Organização cronológica dos pacientes. |
 | Heap Binário de Pacientes | Organização da fila conforme a prioridade de atendimento. |
 | Heap Binário de Médicos | Organização dos médicos disponíveis para receber atendimentos. |
@@ -140,6 +140,8 @@ Para acessar o laboratório, abra o arquivo `laboratorio.html`. Para executar a 
 
 **Importante:** mantenha os arquivos JavaScript e CSS nos diretórios originais, pois as páginas dependem desses caminhos para funcionar corretamente.
 
+**OBS:** a persistência do localStorage pode depender da origem utilizada para abrir os arquivos. Se houver algum problema ao abrir diretamente pelo arquivo HTML, pode ser necessário utilizar um servidor local.
+
 ## 9. Armazenamento dos dados
 
 O sistema utiliza o `localStorage` do navegador para armazenar os registros.
@@ -171,7 +173,7 @@ Os registros e dados utilizados são destinados à demonstração das funcionali
 
 **Projeto:** SIGAE WEB — Sistema de Gestão de Emergências.
 
-**Desenvolvimento:** Equipe do projeto SIGAE WEB.
+**Desenvolvimento:** Danyel Damazio Ramos, Marcos Vinícius Leão da Costa e Matheus Jales Gomes Martins.
 
 **Natureza:** Projeto acadêmico.
 
